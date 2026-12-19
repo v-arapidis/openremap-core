@@ -476,7 +476,7 @@ def test_is_reachable_from_the_registry():
     from openremap.core.manufacturers import get_extractors
 
     modules = {{type(extractor).__module__ for extractor in get_extractors()}}
-    if __name__ not in modules:
+    if type(EXTRACTOR).__module__ not in modules:
         pytest.skip(
             "not registered yet — add it to the brand's EXTRACTORS list in the "
             "right position, with a comment saying why"
