@@ -20,6 +20,9 @@ from openremap.core.manufacturers.siemens.ems2000.extractor import (
 from openremap.core.manufacturers.siemens.gs20.extractor import (
     SiemensGS20Extractor,
 )
+from openremap.core.manufacturers.siemens.mss54.extractor import (
+    SiemensMSS54Extractor,
+)
 from openremap.core.manufacturers.base import BaseManufacturerExtractor
 
 # ---------------------------------------------------------------------------
@@ -128,6 +131,21 @@ from openremap.core.manufacturers.base import BaseManufacturerExtractor
 #                          AFTER PPD — PPD1.x files never overlap at 512 KB
 #                          but ordering after PPD keeps the strongest-first
 #                          convention.
+#
+# SiemensMSS54Extractor  — MSS54 family: Siemens/BMW petrol ECU image measured
+#                          at exactly 512 KB (524 288 bytes), detected by a
+#                          calibration-table marker found in the first 128 KB of
+#                          every dump supplied.  Vehicle/application attribution
+#                          was NOT measured and is deliberately absent.
+#                          The marker occurs in none of the other known-family
+#                          fixtures, so its relative order against MS43/SID801
+#                          (also 512 KB) is not correctness-critical; it is
+#                          placed after them so families with human-readable
+#                          identity anchors ("MS43", 5WS4/PM3) keep first-match
+#                          priority.  Must come BEFORE EMS2000 — MSS54 has a
+#                          positive signature, EMS2000 detects by exclusion.
+#                          Still open: the identity fields are TODO, so this
+#                          extractor reports the family only.
 # ---------------------------------------------------------------------------
 
 EXTRACTORS: list[BaseManufacturerExtractor] = [
@@ -138,6 +156,7 @@ EXTRACTORS: list[BaseManufacturerExtractor] = [
     SiemensPPDExtractor(),
     SiemensSID801Extractor(),
     SiemensSID803Extractor(),
+    SiemensMSS54Extractor(),
     SiemensEMS2000Extractor(),
 ]
 
@@ -150,5 +169,6 @@ __all__ = [
     "SiemensSimtec56Extractor",
     "SiemensSimosExtractor",
     "SiemensPPDExtractor",
+    "SiemensMSS54Extractor",
     "SiemensEMS2000Extractor",
 ]

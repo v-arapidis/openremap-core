@@ -1,0 +1,25 @@
+{
+  "manufacturer": "Siemens",
+  "ecu_family": "MSS54",
+  "file_size": 524288,
+  "fill": "FF",
+  "notes": "Fixture for the contribution wizard's new family. Built from the contributor's measured marker only \u2014 the real dump is never committed.",
+  "derived_from": {
+    "script": "openremap contribute extractor (wizard)",
+    "marker": "H`HHD@`@@PP@@PD@@@@D@`@@"
+  },
+  "plants": [
+    {
+      "at": "0x10549",
+      "seq": [
+        {
+          "hex": "486048484440604040505040405044404040404440604040"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "manufacturer": "Siemens",
+    "ecu_family": "MSS54"
+  }
+}
