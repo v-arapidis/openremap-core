@@ -110,7 +110,7 @@ def synthetic_fixture(
 def test_fixtures_come_from_the_checkout():
     """One source of truth: the repository's own recipes."""
     assert fixtures_available() is True
-    assert fixture_count() == len(known_fixtures()) == 89
+    assert fixture_count() == len(known_fixtures()) == 90
     assert find_recipes_dir() is not None
     assert find_recipes_dir().parent.name == "contrib"
 

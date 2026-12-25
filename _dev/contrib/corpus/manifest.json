@@ -1294,6 +1294,22 @@
       }
     },
     {
+      "name": "siemens-mss54-512k.mimic",
+      "sha256": "b1a5faa910c2b19d9d9a3a75a84942db22a97e9a16b7ee12d130256c7391eb71",
+      "bytes": 524288,
+      "recipe": "siemens-mss54.json",
+      "recipe_sha256": "3c5a0e59bd58959087ae609bc012620f1140fa150399f26a0b5f7fd96db342c2",
+      "expect": {
+        "manufacturer": "Siemens",
+        "ecu_family": "MSS54"
+      },
+      "observed": {
+        "manufacturer": "Siemens",
+        "ecu_family": "MSS54",
+        "match_key": null
+      }
+    },
+    {
       "name": "siemens-ppd11-2048k.mimic",
       "sha256": "27a753868cbe8a166509bae85e3a73f8731c10c38f60d6819e32dfcaad5105a3",
       "bytes": 2097152,
